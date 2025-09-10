@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Perguntas Frequentes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .faq {
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    .faq-item {
+      background: #fff;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 15px;
+      cursor: pointer;
+      background: #0077cc;
+      color: white;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .faq-question:hover {
+      background: #005fa3;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 15px;
+      background: #f4f4f4;
+      color: #333;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>❓ Perguntas Frequentes (FAQ)</h1>
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-question">1. Como faço para me cadastrar?</div>
+      <div class="faq-answer">Você pode se cadastrar clicando no botão "Registrar" no topo da página.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">2. O serviço é gratuito?</div>
+      <div class="faq-answer">Sim! O serviço possui versão gratuita, mas também temos planos premium.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">3. Como entrar em contato com o suporte?</div>
+      <div class="faq-answer">Nosso suporte pode ser acessado pelo formulário de contato ou pelo e-mail suporte@exemplo.com.</div>
+    </div>
+  </div>
+
+  <script>
+    // Seleciona todas as perguntas
+    const questions = document.querySelectorAll('.faq-question');
+
+    questions.forEach(question => {
+      question.addEventListener('click', () => {
+        // Pega o pai (faq-item) da pergunta clicada
+        const item = question.parentElement;
+
+        // Fecha todos os outros
+        document.querySelectorAll('.faq-item').forEach(faq => {
+          if (faq !== item) faq.classList.remove('active');
+        });
+
+        // Alterna o estado do clicado
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
